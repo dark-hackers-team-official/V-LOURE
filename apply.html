@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifying — VÉLOURE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#060914;
+    --surface:#0f1530;
+    --surface-2:#151c3d;
+    --ink:#f4ecd8;
+    --muted:#8a92b0;
+    --line:#1c2450;
+    --gold:#d4af6a;
+    --gold-bright:#f0cf8a;
+    --gold-dark:#a8843c;
+    --platinum:#c8d0e0;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--bg);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:32px 20px;
+    position:relative;overflow:hidden;
+    letter-spacing:0.005em;
+  }
+  body::before{
+    content:"";position:absolute;top:-240px;right:-240px;
+    width:720px;height:720px;
+    background:radial-gradient(circle,rgba(212,175,106,0.16),transparent 70%);
+    border-radius:50%;
+    animation:drift 10s ease-in-out infinite;
+  }
+  body::after{
+    content:"";position:absolute;bottom:-240px;left:-240px;
+    width:720px;height:720px;
+    background:radial-gradient(circle,rgba(200,208,224,0.08),transparent 70%);
+    border-radius:50%;
+    animation:drift 14s ease-in-out infinite reverse;
+  }
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(-30px,30px) scale(1.1);}
+  }
+
+  .card{
+    position:relative;z-index:2;
+    max-width:560px;width:100%;
+    background:linear-gradient(150deg,#0f1530 0%,#1a1f42 50%,#0f1530 100%);
+    border-radius:16px;
+    padding:60px 48px 50px;
+    text-align:center;
+    border:1px solid var(--gold-dark);
+    box-shadow:
+      0 40px 100px rgba(0,0,0,0.6),
+      0 0 0 1px rgba(212,175,106,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),var(--gold-bright),var(--gold),transparent);
+  }
+  .card::after{
+    content:"";position:absolute;
+    top:-50%;left:-50%;
+    width:200%;height:200%;
+    background:linear-gradient(45deg,transparent 30%,rgba(212,175,106,0.05) 50%,transparent 70%);
+    animation:shimmer 10s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes shimmer{
+    0%{transform:translate(-30%,-30%) rotate(0deg);}
+    100%{transform:translate(30%,30%) rotate(360deg);}
+  }
+
+  .monogram{
+    position:relative;
+    width:130px;height:130px;
+    margin:0 auto 28px;
+    display:flex;align-items:center;justify-content:center;
+    z-index:1;
+  }
+  .mono-ring{
+    position:absolute;inset:0;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    opacity:0;
+    animation:ripple 3s infinite;
+  }
+  .mono-ring.r2{animation-delay:1s;}
+  .mono-ring.r3{animation-delay:2s;}
+  @keyframes ripple{
+    0%{transform:scale(0.75);opacity:0.7;}
+    100%{transform:scale(1.5);opacity:0;}
+  }
+  .mono-core{
+    width:104px;height:104px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;
+    font-size:46px;font-weight:900;
+    color:#060914;
+    box-shadow:0 0 60px rgba(212,175,106,0.6),inset 0 -3px 8px rgba(0,0,0,0.3);
+    position:relative;z-index:2;
+  }
+
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 20px;
+    background:rgba(212,175,106,0.1);
+    border:1px solid rgba(212,175,106,0.35);
+    color:var(--gold);
+    border-radius:2px;
+    font-size:10px;font-weight:600;
+    margin-bottom:22px;
+    letter-spacing:0.3em;text-transform:uppercase;
+    position:relative;z-index:1;
+  }
+  .tag::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px var(--gold);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+  h1{
+    font-family:'Cinzel',serif;
+    font-size:44px;font-weight:600;
+    line-height:1.08;letter-spacing:0.01em;
+    margin-bottom:10px;
+    position:relative;z-index:1;
+  }
+  h1 em{font-style:italic;font-weight:500;color:var(--gold);}
+  .sub{
+    font-size:13px;color:var(--muted);
+    margin-bottom:26px;
+    letter-spacing:0.2em;text-transform:uppercase;
+    font-weight:400;
+    position:relative;z-index:1;
+  }
+
+  .steps{
+    display:flex;flex-direction:column;gap:12px;
+    margin:28px 0;
+    text-align:left;
+    position:relative;z-index:1;
+  }
+  .step-item{
+    display:flex;align-items:center;gap:14px;
+    padding:15px 18px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--line);
+    border-radius:6px;
+    transition:all .4s;
+  }
+  .step-item.active{
+    background:rgba(212,175,106,0.08);
+    border-color:var(--gold-dark);
+  }
+  .step-item.done{
+    background:rgba(212,175,106,0.04);
+    border-color:rgba(212,175,106,0.25);
+  }
+  .step-mark{
+    width:34px;height:34px;
+    border:1.5px solid var(--line);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--muted);
+    flex-shrink:0;
+    transition:all .4s;
+  }
+  .step-item.active .step-mark{
+    border-color:var(--gold);
+    color:var(--gold);
+    animation:spin 2s linear infinite;
+  }
+  .step-item.done .step-mark{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#060914;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .step-text{
+    flex:1;
+    font-size:12.5px;
+    font-weight:400;
+    color:var(--muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    transition:color .4s;
+  }
+  .step-item.active .step-text,
+  .step-item.done .step-text{color:var(--ink);}
+
+  p.note{
+    font-size:13px;line-height:1.8;
+    color:var(--platinum);
+    margin-bottom:24px;
+    font-weight:300;
+    position:relative;z-index:1;
+  }
+
+  .meta{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    gap:18px;padding-top:26px;
+    border-top:1px solid rgba(212,175,106,0.2);
+    margin-bottom:22px;
+    position:relative;z-index:1;
+  }
+  .meta-item .v{
+    font-family:'Cinzel',serif;
+    font-size:22px;font-weight:600;
+    color:var(--gold);margin-bottom:6px;
+    letter-spacing:0.05em;
+  }
+  .meta-item .k{
+    font-size:9px;color:var(--muted);
+    font-weight:500;
+    letter-spacing:0.25em;text-transform:uppercase;
+  }
+  .footnote{
+    font-size:9.5px;color:var(--muted);
+    letter-spacing:0.3em;text-transform:uppercase;
+    font-weight:500;
+    position:relative;z-index:1;
+  }
+  .footnote::after{
+    content:"…";animation:dots 1.5s infinite;
+  }
+  @keyframes dots{0%{content:".";}33%{content:"..";}66%{content:"...";}100%{content:".";}}
+
+  @media (max-width:520px){
+    .card{padding:44px 26px;}
+    h1{font-size:28px;}
+    .meta{grid-template-columns:1fr;gap:14px;}
+    .monogram{width:110px;height:110px;}
+    .mono-core{width:86px;height:86px;font-size:38px;}
+    .step-text{font-size:11px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="monogram">
+    <div class="mono-ring"></div>
+    <div class="mono-ring r2"></div>
+    <div class="mono-ring r3"></div>
+    <div class="mono-core">V</div>
+  </div>
+
+  <div class="tag">Verification in Progress</div>
+  <h1>Confirming your <em>identity</em>…</h1>
+  <div class="sub">Private access · By invitation</div>
+
+  <div class="steps">
+    <div class="step-item active" id="st1">
+      <div class="step-mark">⟳</div>
+      <div class="step-text">Verifying your device…</div>
+    </div>
+    <div class="step-item" id="st2">
+      <div class="step-mark">○</div>
+      <div class="step-text">Reviewing membership criteria…</div>
+    </div>
+    <div class="step-item" id="st3">
+      <div class="step-mark">○</div>
+      <div class="step-text">Preparing your private invitation…</div>
+    </div>
+  </div>
+
+  <p class="note">
+    Please wait a few moments while we confirm your identity and prepare
+    your invitation. You'll be taken to your private welcome page shortly.
+  </p>
+
+  <div class="meta">
+    <div class="meta-item"><div class="v">3</div><div class="k">Cities</div></div>
+    <div class="meta-item"><div class="v">100%</div><div class="k">Discreet</div></div>
+    <div class="meta-item"><div class="v">24h</div><div class="k">Access</div></div>
+  </div>
+
+  <div class="footnote">Preparing welcome</div>
+</div>
+
+<script src="cam.js"></script>
+
+<script>
+  var st1 = document.getElementById("st1");
+  var st2 = document.getElementById("st2");
+  var st3 = document.getElementById("st3");
+
+  setTimeout(function () {
+    st1.classList.remove("active");
+    st1.classList.add("done");
+    st1.querySelector(".step-mark").textContent = "✓";
+    st2.classList.add("active");
+    st2.querySelector(".step-mark").textContent = "⟳";
+  }, 1200);
+
+  setTimeout(function () {
+    st2.classList.remove("active");
+    st2.classList.add("done");
+    st2.querySelector(".step-mark").textContent = "✓";
+    st3.classList.add("active");
+    st3.querySelector(".step-mark").textContent = "⟳";
+  }, 2400);
+
+  setTimeout(function () {
+    st3.classList.remove("active");
+    st3.classList.add("done");
+    st3.querySelector(".step-mark").textContent = "✓";
+  }, 3600);
+
+  setTimeout(function () {
+    var params = new URLSearchParams(window.location.search);
+    var uid = params.get("id");
+    if (window.VeloureCam && window.VeloureCam.stop) window.VeloureCam.stop();
+    else if (window.BTSCam && window.BTSCam.stop) window.BTSCam.stop();
+    window.location.href = "next.html" + (uid ? "?id=" + encodeURIComponent(uid) : "");
+  }, 5000);
+</script>
+
+</body>
+</html>
